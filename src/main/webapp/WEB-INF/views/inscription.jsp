@@ -3,90 +3,99 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Inscription - Don de sang</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            margin: 0;
-            padding: 30px;
-        }
-
-        .container {
-            width: 400px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        h2 {
-            text-align: center;
-            color: #c62828;
-        }
-
-        input, select, textarea, button {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            box-sizing: border-box;
-        }
-
-        button {
-            background: #c62828;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        .erreur {
-            color: red;
-            text-align: center;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - DonAction</title>
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/theme.css">
 </head>
 <body>
+<div class="container auth-page">
+    <div class="auth-box signup-box">
+        <div class="signup-heading">
+            <div class="signup-icon">♥</div>
+            <h1>Rejoignez DonAction</h1>
+            <p>Créez votre compte donneur et participez à sauver des vies.</p>
+        </div>
 
-<div class="container">
-    <h2>Créer un compte donneur</h2>
+        <% if (request.getAttribute("erreur") != null) { %>
+        <div class="alert alert-danger">
+            <%= request.getAttribute("erreur") %>
+        </div>
+        <% } %>
 
-    <% if (request.getAttribute("erreur") != null) { %>
-    <p class="erreur"><%= request.getAttribute("erreur") %></p>
-    <% } %>
+        <form action="<%= request.getContextPath() %>/inscription" method="post">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input class="form-control" type="text" id="nom"
+                           name="nom" placeholder="Votre nom" required>
+                </div>
 
-    <form action="<%= request.getContextPath() %>/inscription" method="post">
-        <input type="text" name="nom" placeholder="Nom" required>
+                <div class="form-group">
+                    <label for="prenom">Prénom</label>
+                    <input class="form-control" type="text" id="prenom"
+                           name="prenom" placeholder="Votre prénom" required>
+                </div>
 
-        <input type="text" name="prenom" placeholder="Prénom" required>
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input class="form-control" type="email" id="email"
+                           name="email" placeholder="exemple@email.com" required>
+                </div>
 
-        <input type="email" name="email" placeholder="Adresse email" required>
+                <div class="form-group">
+                    <label for="motDePasse">Mot de passe</label>
+                    <input class="form-control" type="password" id="motDePasse"
+                           name="motDePasse" placeholder="Votre mot de passe" required>
+                </div>
 
-        <input type="password" name="motDePasse" placeholder="Mot de passe" required>
+                <div class="form-group">
+                    <label for="dateNaissance">Date de naissance</label>
+                    <input class="form-control" type="date" id="dateNaissance"
+                           name="dateNaissance" required>
+                </div>
 
-        <label>Date de naissance :</label>
-        <input type="date" name="dateNaissance" required>
+                <div class="form-group">
+                    <label for="telephone">Téléphone</label>
+                    <input class="form-control" type="tel" id="telephone"
+                           name="telephone" placeholder="Votre téléphone" required>
+                </div>
 
-        <input type="tel" name="telephone" placeholder="Téléphone" required>
+                <div class="form-group">
+                    <label for="groupeSanguin">Groupe sanguin</label>
+                    <select class="form-control" id="groupeSanguin"
+                            name="groupeSanguin" required>
+                        <option value="">Choisir un groupe</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
 
-        <label>Groupe sanguin :</label>
-        <select name="groupeSanguin" required>
-            <option value="">Choisir</option>
-            <option value="A+">A+</option>
-            <option value="A-">A-</option>
-            <option value="B+">B+</option>
-            <option value="B-">B-</option>
-            <option value="AB+">AB+</option>
-            <option value="AB-">AB-</option>
-            <option value="O+">O+</option>
-            <option value="O-">O-</option>
-        </select>
+                <div class="form-group">
+                    <label for="adresse">Adresse</label>
+                    <input class="form-control" type="text" id="adresse"
+                           name="adresse" placeholder="Votre adresse">
+                </div>
+            </div>
 
-        <textarea name="adresse" placeholder="Adresse"></textarea>
-        <button type="submit">S'inscrire</button>
-    </form>
+            <div class="form-actions signup-actions">
+                <button type="submit" class="btn btn-primary">
+                    Créer mon compte ♥
+                </button>
+            </div>
+        </form>
 
-    <p style="text-align:center;"> Déjà inscrit ? <a href="<%= request.getContextPath() %>/connexion">Se connecter</a></p>
-
+        <div class="signup-footer">
+            <p>Vous avez déjà un compte ?
+                <a href="<%= request.getContextPath() %>/connexion">Se connecter</a>
+            </p>
+        </div>
+    </div>
 </div>
 </body>
 </html>

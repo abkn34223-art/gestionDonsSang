@@ -10,102 +10,103 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Liste des donneurs</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            padding: 30px;
-        }
-
-        h1 {
-            color: #c62828;
-            text-align: center;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-        }
-
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: center;
-        }
-
-        th {
-            background: #c62828;
-            color: white;
-        }
-
-        a {color: #c62828;}
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des donneurs</title>
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/theme.css">
 </head>
-
 <body>
+<div class="container">
+    <header class="page-header">
+        <h1>Gestion des donneurs</h1>
+        <p>Consultez et gérez les informations des donneurs enregistrés.</p>
+    </header>
 
-<h1>Liste des donneurs</h1>
-<% String suppression = request.getParameter("suppression");
-    if ("success".equals(suppression)) { %>
-<p style="color: green;">Donneur supprimé avec succès !</p>
-<% }
-    else if ("error".equals(suppression)) { %>
-<p style="color: red;">Impossible de supprimer ce donneur. Il possède peut-être des rendez-vous.</p>
-<%  }  %>
+    <%
+        String suppression = request.getParameter("suppression");
+        String modification = request.getParameter("modification");
+        String erreur = request.getParameter("erreur");
 
-<%  String modification = request.getParameter("modification");
-    String erreur = request.getParameter("erreur");
-    if ("success".equals(modification)) {
-%>
-<p style="color: green;">Donneur modifié avec succès !</p>
-<%
-} else if ("modification".equals(erreur)) {
-%>
-<p style="color: red;">Erreur lors de la modification du donneur.</p>
-<%  }    %>
-
-<table>
-    <tr>
-        <th>Actions</th>
-        <th>ID</th>
-        <th>Nom</th>
-        <th>Prénom</th>
-        <th>Email</th>
-        <th>Téléphone</th>
-        <th>Groupe sanguin</th>
-        <th>Adresse</th>
-    </tr>
-
-    <% if (donneurs != null && !donneurs.isEmpty()) {
-        for (Donneur donneur : donneurs) {Utilisateur utilisateur = donneur.getUtilisateur();
+        if ("success".equals(suppression)) {
     %>
+    <div class="alert alert-success">Donneur supprimé avec succès !</div>
+    <% } else if ("error".equals(suppression)) { %>
+    <div class="alert alert-danger">Impossible de supprimer ce donneur. Il possède peut-être des rendez-vous.</div>
+    <% }
 
-    <tr>
-        <a href="<%= request.getContextPath() %>/donneurs?action=modifier&id=<%= donneur.getId() %>">Modifier</a>
-
-            <a href="<%= request.getContextPath() %>/donneurs?action=supprimer&id=<%= donneur.getId() %>"
-               onclick="return confirm('Voulez-vous vraiment supprimer ce donneur ?');">Supprimer</a>
-        </td>
-        <td><%= donneur.getId() %></td>
-        <td><%= utilisateur.getNom() %></td>
-        <td><%= utilisateur.getPrenom() %></td>
-        <td><%= utilisateur.getEmail() %></td>
-        <td><%= donneur.getTelephone() %></td>
-        <td><%= donneur.getGroupeSanguin() %></td>
-        <td><%= donneur.getAdresse() %></td>
-    </tr>
-
-    <%  }} else { %>
-
-    <tr><td colspan="8">Aucun donneur enregistré.</td></tr>
+        if ("success".equals(modification)) {
+    %>
+    <div class="alert alert-success">Donneur modifié avec succès !</div>
+    <% } else if ("modification".equals(erreur)) { %>
+    <div class="alert alert-danger">Erreur lors de la modification du donneur.</div>
     <% } %>
 
-</table>
-<br>
-<a href="<%= request.getContextPath() %>/admin">Retour au tableau de bord</a>
+    <div class="card">
+        <div class="row">
+            <h2 class="card-title">Liste des donneurs</h2>
+            <span class="badge badge-donneur">
+                <%= donneurs != null ? donneurs.size() : 0 %> donneur(s)
+            </span>
+        </div>
 
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Groupe sanguin</th>
+                    <th>Adresse</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <% if (donneurs != null && !donneurs.isEmpty()) {
+                    for (Donneur donneur : donneurs) {
+                        Utilisateur utilisateur = donneur.getUtilisateur();
+                %>
+                <tr>
+                    <td><%= donneur.getId() %></td>
+                    <td><%= utilisateur.getNom() %></td>
+                    <td><%= utilisateur.getPrenom() %></td>
+                    <td><%= utilisateur.getEmail() %></td>
+                    <td><%= donneur.getTelephone() %></td>
+                    <td><strong><%= donneur.getGroupeSanguin() %></strong></td>
+                    <td><%= donneur.getAdresse() %></td>
+                    <td>
+                        <div class="table-actions">
+                            <a class="btn btn-secondary btn-sm"
+                               href="<%= request.getContextPath() %>/donneurs?action=modifier&id=<%= donneur.getId() %>">
+                                Modifier
+                            </a>
+                            <a class="btn btn-danger btn-sm"
+                               href="<%= request.getContextPath() %>/donneurs?action=supprimer&id=<%= donneur.getId() %>"
+                               onclick="return confirm('Voulez-vous vraiment supprimer ce donneur ?');">
+                                Supprimer
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                <%  }
+                } else { %>
+                <tr>
+                    <td colspan="8" class="text-muted">
+                        Aucun donneur enregistré.
+                    </td>
+                </tr>
+                <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn btn-secondary" href="<%= request.getContextPath() %>/admin">
+            Retour au tableau de bord
+        </a>
+    </div>
+</div>
 </body>
 </html>
