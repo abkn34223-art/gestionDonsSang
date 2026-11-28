@@ -55,6 +55,8 @@
     <button type="submit">Enregistrer les modifications</button>
 
 </form>
-
+<button type="button" onclick="history.back()">
+    <i class="fas fa-arrow-left"></i> Retour
+</button>
 </body>
 </html>

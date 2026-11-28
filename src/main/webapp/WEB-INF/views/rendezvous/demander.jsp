@@ -8,9 +8,7 @@
 </head>
 <body>
 <h1>Demander un rendez-vous</h1>
-<p>Nombre de collectes reçues :
-    ${collectes.size()}
-</p>
+
 <form action="${pageContext.request.contextPath}/rendezvous"
       method="post">
     <input type="hidden" name="action" value="demander">
@@ -31,6 +29,9 @@
     <input type="time" name="heure" required>
     <br><br>
     <button type="submit">Demander un rendez-vous</button>
+    <button type="button" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i> Retour
+    </button>
 </form>
 </body>
 </html>

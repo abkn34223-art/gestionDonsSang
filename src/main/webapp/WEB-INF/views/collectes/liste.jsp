@@ -9,106 +9,6 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f6fa;
-            margin: 0;
-            padding: 30px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        }
-
-        h2 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-
-        .btn-ajouter {
-            display: inline-block;
-            background: #198754;
-            color: white;
-            padding: 10px 15px;
-            border-radius: 5px;
-            text-decoration: none;
-            margin-bottom: 20px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 13px;
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-        }
-
-        th {
-            background: #343a40;
-            color: white;
-        }
-
-        tr:hover {
-            background: #f8f9fa;
-        }
-
-        .actions {
-            white-space: nowrap;
-        }
-
-        .icon-btn {
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-size: 17px;
-            margin: 0 6px;
-            text-decoration: none;
-        }
-
-        .modifier {
-            color: #0d6efd;
-        }
-
-        .annuler {
-            color: #fd7e14;
-        }
-
-        .supprimer {
-            color: #dc3545;
-        }
-
-        .rendezvous {
-            display: inline-block;
-            background: #0d6efd;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 5px;
-            text-decoration: none;
-        }
-
-        .message {
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-            background: #e8f5e9;
-            color: #256029;
-        }
-
-        .vide {
-            padding: 20px;
-            color: #777;
-        }
-    </style>
 </head>
 
 <body>
@@ -251,7 +151,7 @@
 
                                 <c:if test="${collecte.statut == 'PLANIFIEE'}">
                                     <a class="rendezvous"
-                                       href="${pageContext.request.contextPath}/rendezvous?action=demander&idCollecte=${collecte.id}">
+                                       href="${pageContext.request.contextPath}/rendezvous?action=ajouter&idCollecte=${collecte.id}">
                                         <i class="fas fa-calendar-plus"></i>
                                         Demander un rendez-vous
                                     </a>
@@ -269,6 +169,8 @@
     </table>
 
 </div>
-
+<button type="button" onclick="history.back()">
+    <i class="fas fa-arrow-left"></i> Retour
+</button>
 </body>
 </html>

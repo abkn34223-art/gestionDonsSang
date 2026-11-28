@@ -10,17 +10,24 @@ import java.util.List;
 
 public class RendezVousDAO {
     public void ajouter(RendezVous rendezVous){
+        Session session = HibernateUtil.getSessionFactory().openSession();
         Transaction transaction = null;
-        try(Session session = HibernateUtil.getSessionFactory().openSession()){
+        try{
             transaction = session.beginTransaction();
             session.persist(rendezVous);
             transaction.commit();
         } catch (Exception e){
             if (transaction != null && transaction.isActive()){
-                transaction.rollback();
+                try {
+                    transaction.rollback();
+                } catch (Exception rollbackException) {
+                    e.addSuppressed(rollbackException);
+                }
             }
             e.printStackTrace();
             throw new RuntimeException("Erreur lors de l'ajout du rendez-vous", e);
+        }finally {
+            session.close();
         }
     }
     public void modifier(RendezVous rendezvous){
@@ -62,14 +69,19 @@ public class RendezVousDAO {
             throw new RuntimeException("Erreur lors de la recherche du rendez vous", e);
         }
     }
-    public List<RendezVous> lister(){
-        try(Session session = HibernateUtil.getSessionFactory().openSession()){
+    public List<RendezVous> lister() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             return session.createQuery(
-                    "FROM RendezVous", RendezVous.class
-            ).getResultList();
-        }catch (Exception e){
+                    "SELECT r FROM RendezVous r "
+                            + "JOIN FETCH r.collecte "
+                            + "JOIN FETCH r.donneur d "
+                            + "LEFT JOIN FETCH d.utilisateur "
+                            + "ORDER BY r.dateDemande DESC",
+                    RendezVous.class).getResultList();
+        } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException( "Erreur lors de la récupération des rendez vous", e);
+            throw new RuntimeException(
+                    "Erreur lors de la récupération des rendez-vous", e);
         }
     }
     public void mettreAJourStatut(Long id, StatutRendezVous newStatut){
