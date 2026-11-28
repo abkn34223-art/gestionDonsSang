@@ -3,6 +3,9 @@
 <%@ page import="ma.ensa.model.Donneur" %>
 <%@ page import="ma.ensa.model.Utilisateur" %>
 <%@ page import="ma.ensa.model.Role" %>
+<%
+    Utilisateur utilisateurConnecte = (Utilisateur) session.getAttribute("utilisateur");
+%>
 
 <%  List<Donneur> donneurs = (List<Donneur>) request.getAttribute("donneurs"); %>
 
@@ -20,6 +23,8 @@
         <h1>Gestion des donneurs</h1>
         <p>Consultez et gérez les informations des donneurs enregistrés.</p>
     </header>
+
+
 
     <%
         String suppression = request.getParameter("suppression");
@@ -43,9 +48,24 @@
     <div class="card">
         <div class="row">
             <h2 class="card-title">Liste des donneurs</h2>
-            <span class="badge badge-donneur">
-                <%= donneurs != null ? donneurs.size() : 0 %> donneur(s)
-            </span>
+            <div class="form-actions">
+                <% if (utilisateurConnecte != null && utilisateurConnecte.getRole() == Role.ADMIN) { %>
+                <a href="<%= request.getContextPath() %>/donneurs?action=ajouter"
+                   style="display: inline-block;
+          background: #b91c1c;
+          color: white;
+          padding: 10px 18px;
+          border-radius: 8px;
+          text-decoration: none;
+          font-weight: bold;
+          transition: background 0.3s;">
+                    + Ajouter un donneur
+                </a>
+                <% } %>
+                <span class="badge badge-donneur">
+            <%= donneurs != null ? donneurs.size() : 0 %> donneur(s)
+        </span>
+            </div>
         </div>
 
         <div class="table-wrap">
@@ -103,8 +123,7 @@
     </div>
 
     <div class="form-actions">
-        <a class="btn btn-secondary" href="<%= request.getContextPath() %>/admin">
-            Retour au tableau de bord
+        <a class="btn btn-secondary" href="<%= request.getContextPath() %>/admin">Retour au tableau de bord
         </a>
     </div>
 </div>

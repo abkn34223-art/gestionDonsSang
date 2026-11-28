@@ -42,6 +42,18 @@ public class DonneurDAO {
         }
     }
 
+    public void ajouterAvecUtilisateur(Utilisateur utilisateur, Donneur donneur) {
+        Transaction tx = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            tx = session.beginTransaction();
+            session.persist(utilisateur);
+            donneur.setUtilisateur(utilisateur);
+            session.persist(donneur);
+            tx.commit();
+        } catch (Exception e) {if (tx != null && tx.isActive()) tx.rollback();
+            throw new RuntimeException("Erreur lors de l'ajout du donneur", e);}
+    }
+
     public void update(Donneur donneur) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Transaction tx = session.beginTransaction();
