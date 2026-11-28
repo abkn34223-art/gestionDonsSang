@@ -58,15 +58,12 @@ public class RendezVousServlet extends HttpServlet {
             else if (utilisateur.getRole() == Role.DONNEUR) {
                 Donneur donneur = (Donneur) session.getAttribute("donneur");
                 // Afficher ses rendez-vous
-                if (action == null || "mesRendezVous".equals(action)
-                        || "historique".equals(action)) {
+                if (action == null || "mesRendezVous".equals(action)) {
                     List<RendezVous> liste = rendezVousService.listerParDonneur(donneur.getId());
                     request.setAttribute("rendezVousList", liste);
-                    String vue = "historique".equals(action)
-                            ? "historique.jsp"
-                            : "mesRendezVous.jsp";
+
                     request.getRequestDispatcher(
-                            "/WEB-INF/views/rendezvous/" + vue
+                            "/WEB-INF/views/rendezvous/mesRendezVous.jsp"
                     ).forward(request, response);
                     return;
                 }

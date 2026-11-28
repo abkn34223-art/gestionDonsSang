@@ -48,6 +48,8 @@
     <button type="submit">Ajouter</button>
 
 </form>
-
+<button type="button" onclick="history.back()">
+    <i class="fas fa-arrow-left"></i> Retour
+</button>
 </body>
 </html>

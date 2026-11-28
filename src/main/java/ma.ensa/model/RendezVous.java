@@ -12,7 +12,7 @@ public class RendezVous {
     private Long id;
     @Column(name = "heure", nullable = false)
     private LocalTime heure;
-    @Column(name = "date_rendezvous", nullable = false)
+    @Column(name = "date_demande", nullable = false)
     private LocalDateTime dateDemande;
     @Enumerated(EnumType.STRING)
     private StatutRendezVous statut ;
