@@ -2,11 +2,13 @@
 <%@ page import="java.util.List" %>
 <%@ page import="ma.ensa.model.RendezVous" %>
 <%@ page import="ma.ensa.model.StatutRendezVous" %>
+<%@ page contentType="text/html;charset=UTF-8"
+         language="java"
+         isELIgnored="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <%
-    List<RendezVous> rendezVousList =
-        (List<RendezVous>) request.getAttribute("rendezVousList");
-
+    List<RendezVous> rendezVousList = (List<RendezVous>) request.getAttribute("rendezVousList");
     String erreur = (String) request.getAttribute("erreur");
 %>
 
@@ -16,24 +18,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes rendez-vous</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
-
     <style>
         body {
             background-color: #f8f9fa;
         }
-
         .container {
             margin-top: 40px;
         }
-
         .page-title {
             color: #333;
             font-weight: bold;
         }
-
         .table-container {
             background: white;
             padding: 25px;
@@ -49,7 +46,9 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="page-title">Mes rendez-vous</h2>
-
+        <c:if test="${not empty erreur}">
+            <p style="color:red;">${erreur}</p>
+        </c:if>
         <a href="<%= request.getContextPath() %>/rendezvous?action=ajouter"
            class="btn btn-primary">
             + Demander un rendez-vous
@@ -113,7 +112,6 @@
                             <td>
                                 <%
                                     StatutRendezVous statut = rdv.getStatut();
-
                                     if (statut == StatutRendezVous.EN_ATTENTE) {
                                 %>
                                     <span class="badge bg-warning text-dark">
@@ -133,38 +131,28 @@
                                     </span>
                                 <% } %>
                             </td>
-
                             <td>
                                 <% if (statut == StatutRendezVous.EN_ATTENTE
                                       || statut == StatutRendezVous.CONFIRME) { %>
-
                                     <form action="<%= request.getContextPath() %>/rendezvous"
                                           method="post"
                                           onsubmit="return confirm('Voulez-vous vraiment annuler ce rendez-vous ?');">
-
                                         <input type="hidden" name="action" value="annuler">
-
                                         <input type="hidden" name="id"
                                                value="<%= rdv.getId() %>">
-
                                         <button type="submit" class="btn btn-sm btn-danger">
                                             Annuler
                                         </button>
                                     </form>
-
                                 <% } else { %>
                                     <span class="text-muted">Aucune action</span>
                                 <% } %>
                             </td>
-
                         </tr>
-
                     <% } %>
-
                     </tbody>
                 </table>
             </div>
-
         <% } %>
 
         <div class="mt-3">

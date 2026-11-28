@@ -35,12 +35,9 @@ public class RendezVousServlet extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/connexion");
             return;
         }
-
         Utilisateur utilisateur = (Utilisateur) session.getAttribute("utilisateur");
         String action = request.getParameter("action");
-
         try {
-
             // ADMIN : consulter tous les rendez-vous
             if (utilisateur.getRole() == Role.ADMIN) {
                 List<RendezVous> liste;
@@ -49,21 +46,16 @@ public class RendezVousServlet extends HttpServlet {
                             request.getParameter("idDonneur")
                     );
                     liste = rendezVousService.listerParDonneur(idDonneur);
-
                 } else {
                     liste = rendezVousService.listerRendezVous();
                 }
-
                 request.setAttribute("rendezVousList", liste);
-
                 request.getRequestDispatcher(
                         "/WEB-INF/views/rendezvous/liste.jsp"
                 ).forward(request, response);
             }
-
             // DONNEUR : consulter ses rendez-vous
             else if (utilisateur.getRole() == Role.DONNEUR) {
-
                 Donneur donneur = (Donneur) session.getAttribute("donneur");
                 // Afficher ses rendez-vous
                 if (action == null || "mesRendezVous".equals(action)
@@ -73,19 +65,27 @@ public class RendezVousServlet extends HttpServlet {
                     String vue = "historique".equals(action)
                             ? "historique.jsp"
                             : "mesRendezVous.jsp";
-
                     request.getRequestDispatcher(
                             "/WEB-INF/views/rendezvous/" + vue
                     ).forward(request, response);
-
                     return;
                 }
 
                 // Ajouter un rendez-vous : afficher les collectes
                 if ("ajouter".equals(action)) {
-
                     List<Collecte> collectes = collecteService.listerCollectes();
+                    for (Collecte c : collectes) {
+                        System.out.println(
+                                "ID : " + c.getId()
+                                        + " | Nom : " + c.getNom()
+                                        + " | Lieu : " + c.getLieu()
+                        );
+                    }
                     request.setAttribute("collectes", collectes);
+                    System.out.println(
+                            "Attribut collectes envoyé à la JSP : "
+                                    + request.getAttribute("collectes")
+                    );
                     request.getRequestDispatcher("/WEB-INF/views/rendezvous/demander.jsp"
                     ).forward(request, response);
                     return;
@@ -105,17 +105,13 @@ public class RendezVousServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
             throws ServletException, IOException {
-
         request.setCharacterEncoding("UTF-8");
-
         HttpSession session = request.getSession(false);
-
         // Vérifier la connexion
         if (session == null || session.getAttribute("utilisateur") == null) {
             response.sendRedirect(request.getContextPath() + "/connexion");
             return;
         }
-
         Utilisateur utilisateur = (Utilisateur) session.getAttribute("utilisateur");
         String action = request.getParameter("action");
         try {
@@ -177,9 +173,7 @@ public class RendezVousServlet extends HttpServlet {
                     : "/rendezvous?action=mesRendezVous";
             response.sendRedirect(request.getContextPath() + destination);
         } catch (NumberFormatException e) {
-
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-
         } catch (IllegalArgumentException e) {
             request.setAttribute("erreur", e.getMessage());
             if (utilisateur.getRole() == Role.ADMIN) {
@@ -191,19 +185,16 @@ public class RendezVousServlet extends HttpServlet {
                 ).forward(request, response);
 
             } else {
-
                 Donneur donneur = (Donneur) session.getAttribute("donneur");
-
                 if (donneur == null || donneur.getId() == null) {
                     response.sendError(HttpServletResponse.SC_FORBIDDEN);
                     return;
                 }
-
                 request.setAttribute(
                         "rendezVousList",
                         rendezVousService.listerParDonneur(donneur.getId())
                 );
-                request.getRequestDispatcher("/WEB-INF/views/rendezvous/liste.jsp"
+                request.getRequestDispatcher("/WEB-INF/views/rendezvous/mesRendezVous.jsp"
                 ).forward(request, response);
             }
         }

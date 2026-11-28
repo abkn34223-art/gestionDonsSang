@@ -1,6 +1,5 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" isELIgnored="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ page contentType="text/html;charset=UTF-8" %>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,15 +8,21 @@
 </head>
 <body>
 <h1>Demander un rendez-vous</h1>
+<p>Nombre de collectes reçues :
+    ${collectes.size()}
+</p>
 <form action="${pageContext.request.contextPath}/rendezvous"
       method="post">
     <input type="hidden" name="action" value="demander">
     <label>Choisir une collecte :</label>
+    <c:if test="${empty collectes}">
+        <p style="color:red;">Aucune collecte reçue par la page.</p>
+    </c:if>
     <select name="idCollecte" required>
         <option value="">Sélectionner une collecte</option>
         <c:forEach items="${collectes}" var="c">
             <option value="${c.id}">
-                ${c.lieu} - ${c.dateCollecte}
+                ID : ${c.id} - ${c.nom} - ${c.lieu} - ${c.dateCollecte}
             </option>
         </c:forEach>
     </select>
