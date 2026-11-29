@@ -76,15 +76,24 @@
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" style="background-color: #b91c1c;
+                   color: white;
+                   padding: 12px 24px;
+                   border: none;
+                   border-radius: 8px;
+                   font-size: 15px;
+                   font-weight: bold;
+                   cursor: pointer;">
                     Enregistrer les modifications
                 </button>
-                <a class="btn btn-secondary" href="<%= request.getContextPath() %>/donneurs">
-                    Annuler
-                </a>
+
+                <a class="btn btn-secondary" href="<%= request.getContextPath() %>/donneurs">Annuler</a>
             </div>
+
         </form>
+
     </div>
+
 </div>
 </body>
 </body>

@@ -107,10 +107,17 @@
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="btn-primary">
-                    Enregistrer le donneur
-                </button>
-
+                < <button type="submit"
+                          style="background-color: #b91c1c;
+                   color: white;
+                   padding: 12px 24px;
+                   border: none;
+                   border-radius: 8px;
+                   font-size: 15px;
+                   font-weight: bold;
+                   cursor: pointer;">
+                Enregistrer le donneur
+            </button>
                 <a href="<%= request.getContextPath() %>/donneurs"
                    style="display:inline-block; padding:10px 18px;
                           border:1px solid #ccc; border-radius:8px;
