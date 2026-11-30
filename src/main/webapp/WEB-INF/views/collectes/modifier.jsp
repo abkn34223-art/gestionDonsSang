@@ -8,7 +8,7 @@
     <title>Modifier une collecte</title>
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/assets/css/style.css">
-    <style>/* Style général */
+    <style>
            body {
                font-family: "Public Sans", Arial, sans-serif;
                background: #f6f7f9;
@@ -94,11 +94,9 @@
                cursor: pointer;
                transition: background 0.2s;
            }
-
            form button[type="submit"]:hover {
                background: #7d1424;
            }
-
            /* Bouton Retour */
            body > button {
                display: block;
@@ -116,22 +114,18 @@
                cursor: pointer;
                transition: background 0.2s, color 0.2s;
            }
-
            body > button:hover {
                background: #9b1c2e;
                color: white;
            }
-
            /* Responsive */
            @media (max-width: 720px) {
                body {
                    padding: 1rem;
                }
-
                form {
                    padding: 1.25rem;
                }
-
                h2 {
                    font-size: 1.4rem;
                }

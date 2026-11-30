@@ -9,213 +9,211 @@
     <title>Gestion des rendez-vous</title>
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/assets/css/style.css">
- <style>
+    <style>
+        /* Page */
+        body {
+            padding: 2rem;
+            background: var(--color-bg, #f6f7f9);
+            font-family: "Public Sans", Arial, sans-serif;
+            color: var(--color-text, #1c2430);
+        }
 
-/* Page */
-body {
-    padding: 2rem;
-    background: var(--color-bg, #f6f7f9);
-    font-family: "Public Sans", Arial, sans-serif;
-    color: var(--color-text, #1c2430);
-}
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-}
+        /* Titre */
+        h1 {
+            color: var(--color-primary, #9b1c2e);
+            font-size: 1.7rem;
+            margin-bottom: .5rem;
+        }
 
-/* Titre */
-h1 {
-    color: var(--color-primary, #9b1c2e);
-    font-size: 1.7rem;
-    margin-bottom: .5rem;
-}
+        .description {
+            color: var(--color-text-muted, #5b6573);
+            margin-bottom: 1.5rem;
+        }
 
-.description {
-    color: var(--color-text-muted, #5b6573);
-    margin-bottom: 1.5rem;
-}
+        /* Tableau */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-surface, #fff);
+            border: 1px solid var(--color-border, #d9dde3);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(28,36,48,.06),
+                        0 4px 12px rgba(28,36,48,.05);
+        }
 
-/* Tableau */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--color-surface, #fff);
-    border: 1px solid var(--color-border, #d9dde3);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 1px 2px rgba(28,36,48,.06),
-                0 4px 12px rgba(28,36,48,.05);
-}
+        th,
+        td {
+            padding: .85rem 1rem;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--color-border, #d9dde3);
+        }
 
-th,
-td {
-    padding: .85rem 1rem;
-    text-align: center;
-    vertical-align: middle;
-    border-bottom: 1px solid var(--color-border, #d9dde3);
-}
+        th {
+            background: var(--color-primary-soft, #f9e8ea);
+            color: var(--color-text, #1c2430);
+            font-weight: 600;
+            white-space: nowrap;
+        }
 
-th {
-    background: var(--color-primary-soft, #f9e8ea);
-    color: var(--color-text, #1c2430);
-    font-weight: 600;
-    white-space: nowrap;
-}
+        tbody tr:hover {
+            background: var(--color-primary-soft, #f9e8ea);
+        }
 
-tbody tr:hover {
-    background: var(--color-primary-soft, #f9e8ea);
-}
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
 
-tbody tr:last-child td {
-    border-bottom: none;
-}
+        /* Statuts */
+        .statut {
+            display: inline-block;
+            padding: .3rem .6rem;
+            border-radius: 4px;
+            font-size: .85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
 
-/* Statuts */
-.statut {
-    display: inline-block;
-    padding: .3rem .6rem;
-    border-radius: 4px;
-    font-size: .85rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
+        .attente {
+            background: var(--color-warning-soft, #fff3d6);
+            color: var(--color-warning, #8a5a00);
+        }
 
-.attente {
-    background: var(--color-warning-soft, #fff3d6);
-    color: var(--color-warning, #8a5a00);
-}
+        .confirme {
+            background: var(--color-success-soft, #e3f4ea);
+            color: var(--color-success, #1f7a4d);
+        }
 
-.confirme {
-    background: var(--color-success-soft, #e3f4ea);
-    color: var(--color-success, #1f7a4d);
-}
+        .annule {
+            background: var(--color-danger-soft, #fde8e6);
+            color: var(--color-danger, #b42318);
+        }
 
-.annule {
-    background: var(--color-danger-soft, #fde8e6);
-    color: var(--color-danger, #b42318);
-}
+        .effectue {
+            background: var(--color-primary-soft, #f9e8ea);
+            color: var(--color-primary, #9b1c2e);
+        }
 
-.effectue {
-    background: var(--color-primary-soft, #f9e8ea);
-    color: var(--color-primary, #9b1c2e);
-}
+        /* Actions */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: .5rem;
+        }
 
-/* Actions */
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: .5rem;
-}
+        .actions form {
+            margin: 0;
+        }
 
-.actions form {
-    margin: 0;
-}
+        .actions button {
+            padding: .5rem .75rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font: inherit;
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s ease;
+        }
 
-.actions button {
-    padding: .5rem .75rem;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    font: inherit;
-    font-size: .85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .15s ease;
-}
+        /* Confirmer */
+        .btn-confirmer {
+            color: white;
+            background: var(--color-success, #1f7a4d);
+        }
 
-/* Confirmer */
-.btn-confirmer {
-    color: white;
-    background: var(--color-success, #1f7a4d);
-}
+        .btn-confirmer:hover {
+            background: #165d3a;
+        }
 
-.btn-confirmer:hover {
-    background: #165d3a;
-}
+        /* Annuler */
+        .btn-annuler {
+            color: white;
+            background: var(--color-danger, #b42318);
+        }
 
-/* Annuler */
-.btn-annuler {
-    color: white;
-    background: var(--color-danger, #b42318);
-}
+        .btn-annuler:hover {
+            background: #8f1c12;
+        }
 
-.btn-annuler:hover {
-    background: #8f1c12;
-}
+        /* Effectué */
+        .btn-effectue {
+            color: white;
+            background: var(--color-primary, #9b1c2e);
+        }
 
-/* Effectué */
-.btn-effectue {
-    color: white;
-    background: var(--color-primary, #9b1c2e);
-}
+        .btn-effectue:hover {
+            background: var(--color-primary-hover, #7d1424);
+        }
 
-.btn-effectue:hover {
-    background: var(--color-primary-hover, #7d1424);
-}
+        /* Formulaires d'action */
+        .actions form button {
+            margin: 0;
+        }
 
-/* Formulaires d'action */
-.actions form button {
-    margin: 0;
-}
+        /* Message vide */
+        .message-vide {
+            padding: 2rem !important;
+            color: var(--color-text-muted, #5b6573);
+            text-align: center;
+            background: var(--color-bg, #f6f7f9);
+        }
 
-/* Message vide */
-.message-vide {
-    padding: 2rem !important;
-    color: var(--color-text-muted, #5b6573);
-    text-align: center;
-    background: var(--color-bg, #f6f7f9);
-}
+        /* Bouton retour */
+        .container > button {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            margin-top: 1.5rem;
+            padding: .75rem 1rem;
+            color: var(--color-text, #1c2430);
+            background: white;
+            border: 1px solid var(--color-border, #d9dde3);
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s ease;
+        }
 
-/* Bouton retour */
-.container > button {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    margin-top: 1.5rem;
-    padding: .75rem 1rem;
-    color: var(--color-text, #1c2430);
-    background: white;
-    border: 1px solid var(--color-border, #d9dde3);
-    border-radius: 8px;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .15s ease;
-}
+        .container > button:hover {
+            color: var(--color-primary, #9b1c2e);
+            background: var(--color-primary-soft, #f9e8ea);
+            border-color: var(--color-primary, #9b1c2e);
+        }
 
-.container > button:hover {
-    color: var(--color-primary, #9b1c2e);
-    background: var(--color-primary-soft, #f9e8ea);
-    border-color: var(--color-primary, #9b1c2e);
-}
+        /* Responsive */
+        @media (max-width: 720px) {
+            body {
+                padding: 1rem;
+            }
 
-/* Responsive */
-@media (max-width: 720px) {
-    body {
-        padding: 1rem;
-    }
+            .container {
+                overflow-x: auto;
+            }
 
-    .container {
-        overflow-x: auto;
-    }
+            table {
+                min-width: 900px;
+            }
 
-    table {
-        min-width: 900px;
-    }
+            .actions {
+                flex-direction: column;
+            }
+        }
 
-    .actions {
-        flex-direction: column;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-    }
-}
-
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body>
