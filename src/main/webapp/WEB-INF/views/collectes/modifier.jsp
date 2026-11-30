@@ -6,6 +6,136 @@
 <head>
     <meta charset="UTF-8">
     <title>Modifier une collecte</title>
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/style.css">
+    <style>/* Style général */
+           body {
+               font-family: "Public Sans", Arial, sans-serif;
+               background: #f6f7f9;
+               color: #1c2430;
+               margin: 0;
+               padding: 2rem 1rem;
+           }
+
+           /* Titre */
+           h2 {
+               max-width: 650px;
+               margin: 0 auto 1.5rem;
+               color: #9b1c2e;
+               text-align: center;
+               font-size: 1.7rem;
+           }
+
+           /* Formulaire */
+           form {
+               max-width: 650px;
+               margin: 0 auto;
+               padding: 2rem;
+               background: #ffffff;
+               border: 1px solid #d9dde3;
+               border-radius: 8px;
+               box-shadow: 0 1px 2px rgba(28, 36, 48, 0.06),
+                           0 4px 12px rgba(28, 36, 48, 0.05);
+           }
+
+           /* Labels */
+           form label {
+               display: block;
+               margin-bottom: 0.5rem;
+               font-weight: 600;
+               color: #1c2430;
+           }
+
+           /* Champs */
+           form input[type="text"],
+           form input[type="date"],
+           form input[type="time"],
+           form input[type="number"],
+           form textarea {
+               display: block;
+               width: 100%;
+               box-sizing: border-box;
+               padding: 0.75rem;
+               margin-bottom: 1rem;
+               border: 1px solid #d9dde3;
+               border-radius: 6px;
+               background: #fff;
+               color: #1c2430;
+               font-size: 0.95rem;
+               outline: none;
+               transition: border-color 0.2s, box-shadow 0.2s;
+           }
+
+           /* Focus */
+           form input:focus,
+           form textarea:focus {
+               border-color: #9b1c2e;
+               box-shadow: 0 0 0 3px rgba(155, 28, 46, 0.12);
+           }
+
+           /* Description */
+           form textarea {
+               min-height: 110px;
+               resize: vertical;
+           }
+
+           /* Bouton Enregistrer */
+           form button[type="submit"] {
+               display: block;
+               width: 100%;
+               padding: 0.85rem 1rem;
+               margin-top: 1rem;
+               background: #9b1c2e;
+               color: white;
+               border: none;
+               border-radius: 8px;
+               font-size: 1rem;
+               font-weight: 600;
+               cursor: pointer;
+               transition: background 0.2s;
+           }
+
+           form button[type="submit"]:hover {
+               background: #7d1424;
+           }
+
+           /* Bouton Retour */
+           body > button {
+               display: block;
+               max-width: 650px;
+               width: 100%;
+               box-sizing: border-box;
+               margin: 1rem auto 0;
+               padding: 0.75rem 1rem;
+               background: white;
+               color: #9b1c2e;
+               border: 1px solid #9b1c2e;
+               border-radius: 8px;
+               font-size: 0.95rem;
+               font-weight: 600;
+               cursor: pointer;
+               transition: background 0.2s, color 0.2s;
+           }
+
+           body > button:hover {
+               background: #9b1c2e;
+               color: white;
+           }
+
+           /* Responsive */
+           @media (max-width: 720px) {
+               body {
+                   padding: 1rem;
+               }
+
+               form {
+                   padding: 1.25rem;
+               }
+
+               h2 {
+                   font-size: 1.4rem;
+               }
+           }</style>
 </head>
 <body>
 
