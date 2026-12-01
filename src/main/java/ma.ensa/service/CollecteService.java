@@ -6,6 +6,7 @@ import ma.ensa.model.StatutCollecte;
 import ma.ensa.model.Utilisateur;
 import ma.ensa.model.Role;
 import java.util.List;
+import java.time.LocalDate;
 
 public class CollecteService {
     private CollecteDAO collecteDAO;
@@ -80,6 +81,12 @@ public class CollecteService {
         }
         if (collecte.getStatut() != StatutCollecte.PLANIFIEE){
             throw new IllegalArgumentException("Seule une collecte planifiée peut être terminée.");
+        }
+        // Vérifier que la date de collecte est atteinte
+        if (LocalDate.now().isBefore(collecte.getDateCollecte())) {
+            throw new IllegalArgumentException(
+                    "Impossible de terminer une collecte avant sa date."
+            );
         }
         collecte.setStatut(StatutCollecte.TERMINEE);
         collecteDAO.modifier(collecte);
